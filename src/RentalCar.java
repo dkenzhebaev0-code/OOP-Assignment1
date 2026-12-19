@@ -76,7 +76,7 @@ public class RentalCar{
     }
 
     public void setYear(int year) {
-        if (year <= 0) {
+        if (year < 1886 || year > 2027) {
             throw new IllegalArgumentException("Invalid year: " + year);
         }
         this.year = year;
