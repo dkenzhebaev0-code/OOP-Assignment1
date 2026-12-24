@@ -1,5 +1,6 @@
 public class RentalCar{
 
+    //variables
     private static int nextId = 1;
     private final int id;
     private String brand;
@@ -8,8 +9,10 @@ public class RentalCar{
     private double price;
     private boolean available;
 
+    //конструктор чтобы создать машину через new
     public RentalCar( String brand, String model, int year, double price, boolean available) {
 
+        //default checks
         if (brand == null || brand.isBlank()) {
             throw new IllegalArgumentException("Brand must not be blank");
         }
@@ -22,7 +25,7 @@ public class RentalCar{
         if (price <= 0) {
             throw new IllegalArgumentException("Price must be positive");
         }
-
+        //save data in constr
         this.id = nextId++;
         this.brand = brand;
         this.model = model;
@@ -30,10 +33,11 @@ public class RentalCar{
         this.price = price;
         this.available = available;
     }
+    // second constr, without available
         public RentalCar(String brand, String model, int year, double price){
             this(brand, model, year, price, true);
         }
-    // геттеры толкько читакм
+    // геттеры толкько читаем
     public int getId() {
         return id;
     }
@@ -59,7 +63,8 @@ public class RentalCar{
     }
 
     // сеттеры меняем с проверкой
-    //айди ушин сет керек емес, ойткены ол файнал
+
+    // айди ушин сет керек емес, ойткены ол файнал
 
     public void setBrand(String brand) {
         if (brand == null || brand.isBlank()) {
@@ -92,21 +97,21 @@ public class RentalCar{
         if (!available){
             return false;
         }
-        available = false;
+        available = false;   // если свободна, делаем ее занятой и возврощаем тру
         return true;
     }
 
     public void returnCar(){
         available = true;
     }
-
+    //проверка колво дней и расчет стоимости
     public double calculateRentalCost(int days){
         if( days <= 0 ){
             throw new IllegalArgumentException("Days must be positive");
         }
         return price * days;
     }
-
+    //собираем данные машины в текст
     @Override
     public String toString(){
         return "RentalCar{id=" + id +

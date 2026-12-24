@@ -1,23 +1,30 @@
 public class RentalAgency {
 
-    private RentalCar[] cars;
+    private final RentalCar[] cars;
     private int count;
 
+    //капасити в мейн
     public RentalAgency(int capacity) {
+        if (capacity <= 0) {
+            throw new IllegalArgumentException("Capacity must be positive");
+        }
         cars = new RentalCar[capacity];
         count = 0;
 
 
         }
+        //this metod aim just add new car in array
     public boolean add(RentalCar car){
+        //деф проверка
         if ( car == null || count == cars.length){
             return false;
         }
-        cars[count] = car;
-        count++;
+        cars[count] = car;  //ложим машину в массив
+        count++;  // и увеличиваем счетчик
         return true;
     }
-    public RentalCar searchById(int id) {
+    //пойск по айди машины
+  public RentalCar searchById(int id) {
         for (int i = 0; i < count; i++) {
             if (cars[i].getId() == id) {
                 return cars[i];
@@ -25,6 +32,7 @@ public class RentalAgency {
         }
         return null;
     }
+    //средняя цена машин
     public double averagePrice(){
         if ( count == 0 ) {
             return 0;
@@ -36,7 +44,7 @@ public class RentalAgency {
         }
         return sum / count;
     }
-
+    //удаление
     public boolean removeById(int id) {
         for (int i = 0; i < count; i++) {
             if (cars[i].getId() == id) {
@@ -51,7 +59,7 @@ public class RentalAgency {
         }
         return false;
     }
-
+    //вернуть новый массив только со свободными машинами
     public RentalCar[] getAvailableCars() {
         int availableCount = 0;
 

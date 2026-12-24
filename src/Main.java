@@ -1,39 +1,43 @@
-public class Main {
-    public static void main(String[] args) {
-        RentalAgency agency = new RentalAgency(3);
+void main() {
+    RentalAgency agency = new RentalAgency(10);
 
-        RentalCar car1 = new RentalCar("Toyota", "Camry", 2020, 15000);
-        RentalCar car2 = new RentalCar("Hyundai", "Elantra", 2022, 12000);
+    RentalCar car1 = new RentalCar("Toyota", "Camry", 2020, 15000);
+    RentalCar car2 = new RentalCar("Hyundai", "Elantra", 2022, 12000);
+    RentalCar car3 = new RentalCar("BMW", "M5", 2024, 20000);
+    RentalCar car4 = new RentalCar("Mers", "w211", 2001, 10000, false);
 
-        System.out.println("Добавили car1: " + agency.add(car1));
-        System.out.println("Добавили car2: " + agency.add(car2));
+    IO.println("Добавили car1: " + agency.add(car1));
+    IO.println("Добавили car2: " + agency.add(car2));
+    IO.println("Добавили car3: " + agency.add(car3));
+    IO.println("Добавили car4: " + agency.add(car4));
 
-        System.out.println("\nВсе машины:");
-        System.out.println(car1);
-        System.out.println(car2);
+    IO.println("\nВсе машины:");
+    IO.println(car1);
+    IO.println(car2);
+    IO.println(car3);
+    IO.println(car4);
 
-        System.out.println("\nПоиск по ID: " + agency.searchById(car1.getId()));
-        System.out.println("Средняя цена: " + agency.averagePrice());
+    IO.println("\nПоиск по ID: " + agency.searchById(car1.getId()));
+    IO.println("Средняя цена: " + agency.averagePrice());
 
-        System.out.println("Первая аренда: " + car1.rent());
-        System.out.println("Повторная аренда: " + car1.rent());
-        System.out.println("Цена за 3 дня: " + car1.calculateRentalCost(3));
+    IO.println("Первая аренда: " + car1.rent()); //тойотаны арендага аламыз(true)
+    IO.println("Повторная аренда: " + car1.rent()); //екыншы рет алгымыз келсе(false)
+    IO.println("Цена за 3 дня: " + car1.calculateRentalCost(3));
 
-        System.out.println("Доступных машин: "
-                + agency.getAvailableCars().length);
+    IO.println("Доступных машин: "
+            + agency.getAvailableCars().length);
 
-        car1.returnCar();
-        System.out.println("Доступных после возврата: "
-                + agency.getAvailableCars().length);
+    car1.returnCar();
+    IO.println("Доступных после возврата: "
+            + agency.getAvailableCars().length);
 
-        System.out.println("Удалили car2: " + agency.removeById(car2.getId()));
-        System.out.println("Поиск удалённой машины: "
-                + agency.searchById(car2.getId()));
+    IO.println("Удалили car2: " + agency.removeById(car2.getId()));
+    IO.println("Поиск удалённой машины: "
+            + agency.searchById(car2.getId()));
 
-        try {
-            new RentalCar("", "M5", 2024, 20000);
-        } catch (IllegalArgumentException e) {
-            System.out.println("Ошибка: " + e.getMessage());
-        }
+    try {
+        new RentalCar("", "M5", 2024, 20000);
+    } catch (IllegalArgumentException e) {
+        IO.println("Ошибка: " + e.getMessage());
     }
 }
